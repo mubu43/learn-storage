@@ -1,0 +1,37 @@
+## @file
+#  RamBlockIoDxe.inf - EDK II module description for the Stage 4 UEFI driver.
+#
+#  This INF tells the EDK II build system how to compile the driver: its type
+#  (DXE_DRIVER), entry point, source files, and the library classes / protocol
+#  GUIDs it depends on. Place this module under an EDK II package (see README)
+#  and add it to that package's .dsc to build it.
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = RamBlockIoDxe
+  FILE_GUID                      = 8F1B5A42-6C3D-4E7A-9B2F-1D0E5A7C3B91
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = RamBlockIoDxeEntryPoint
+
+[Sources]
+  RamBlockIoDxe.c
+  RamBlockIoDxe.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+
+[Protocols]
+  gEfiBlockIoProtocolGuid          ## PRODUCES
+
+[Depex]
+  TRUE

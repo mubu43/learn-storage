@@ -1,0 +1,65 @@
+## @file
+#  RamDiskDxe.inf - EDK II module definition for the virtual RAM disk driver.
+#
+#  This is the build "recipe" the EDK II build system (`build`) consumes. It is
+#  the UEFI equivalent of a Makefile target: it declares the module type, the
+#  entry point, the source files, and every library/protocol/GUID dependency the
+#  linker must resolve. A driver does not build without a correct .inf.
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = RamDiskDxe
+  FILE_GUID                      = 3c2b1a09-8f7e-6d5c-4b3a-2910f8e7d6c5
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  #
+  # ENTRY_POINT names the function the firmware calls when the driver image is
+  # loaded. It must match the function in DriverBinding.c.
+  #
+  ENTRY_POINT                    = RamDiskDxeEntryPoint
+
+[Sources]
+  RamDiskDxe.h
+  DriverBinding.c
+  BlockIo.c
+  BlockIo2.c
+  ComponentName.c
+
+[Packages]
+  #
+  # Packages provide the headers (.dec) that resolve the protocol/GUID names and
+  # library class declarations used below. MdePkg is the core UEFI package.
+  #
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  #
+  # Library classes are resolved to concrete instances by the platform .dsc.
+  # These are the standard set a DXE driver links against.
+  #
+  UefiDriverEntryPoint          # provides the _ModuleEntryPoint shim
+  UefiBootServicesTableLib      # gBS
+  UefiLib                       # EfiLibInstallDriverBindingComponentName2, LookupUnicodeString2
+  BaseMemoryLib                 # CopyMem / ZeroMem / CopyGuid
+  MemoryAllocationLib           # AllocateZeroPool / FreePool
+  DevicePathLib                 # device-path helpers
+  DebugLib                      # DEBUG()
+
+[Protocols]
+  #
+  # Protocols this driver PRODUCES or CONSUMES. The build uses these to validate
+  # that every gEfi...ProtocolGuid we reference is actually declared.
+  #
+  gEfiDriverBindingProtocolGuid          ## PRODUCES
+  gEfiComponentName2ProtocolGuid         ## PRODUCES
+  gEfiBlockIoProtocolGuid                ## BY_CHILD_CONTROLLER / PRODUCES
+  gEfiBlockIo2ProtocolGuid               ## BY_CHILD_CONTROLLER / PRODUCES
+  gEfiDevicePathProtocolGuid             ## PRODUCES
+
+[Depex]
+  #
+  # Dependency expression: which protocols must exist before this driver may be
+  # dispatched. TRUE = no dependencies, dispatch as soon as the DXE core can.
+  #
+  TRUE
